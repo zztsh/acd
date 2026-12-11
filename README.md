@@ -72,4 +72,28 @@ DumpCompsRecordsToFile('CuteLogix.ACD', 'output_directory').extract()
 
 ### Converting from ACD to L5X
 
-This hasn't been started but could be feasible eventually.
+This project now includes a converter module.
+
+If you are running from source, install runtime dependencies first:
+
+```bash
+pip install loguru kaitaistruct
+```
+
+Convert a single file:
+
+```bash
+python3 -m acd.l5x.convert resources/CuteLogix.ACD build/CuteLogix.L5X --overwrite
+```
+
+Convert all files in a directory:
+
+```bash
+python3 -m acd.l5x.convert resources/full-acd-files resources/full-l5x-files --overwrite
+```
+
+Optional flags:
+
+- `--recursive` search subdirectories for `.ACD` files
+- `--pretty` pretty-print XML output
+- `--temp-dir <path>` choose working directory used while parsing ACD databases

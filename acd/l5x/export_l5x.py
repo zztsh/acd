@@ -193,18 +193,24 @@ class ExportL5x:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Read an ACD file and export the database as an L5X file"
+        description="Read an ACD file and export it as an L5X file"
     )
     parser.add_argument(
-        "input", metavar="input", type=str, nargs="+", help="The file to be converted"
+        "input", metavar="input", type=str, help="The input ACD file"
     )
     parser.add_argument(
         "output",
         metavar="output",
         type=str,
-        nargs="+",
-        help="Filename of the exported file",
+        help="Filename of the exported L5X file",
+    )
+    parser.add_argument(
+        "--temp-dir",
+        default="build",
+        help="Working directory used while parsing ACD databases (default: build)",
     )
 
     args = parser.parse_args()
-    ExportL5x(args.input[0], args.output[0])
+    project = ExportL5x(args.input, args.temp_dir).project
+    with open(args.output, "w", encoding="utf-8") as out_file:
+        out_file.write(project.to_xml())
